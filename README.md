@@ -1,9 +1,20 @@
 # Joquenpô
 
 Jogo de pedra, papel e tesoura em Python, feito para praticar lógica de programação.
+Roda no terminal, com arte em texto e provocações do computador quando ele ganha.
 
 ## Como rodar
 
+Sem dependências externas, só Python 3:
+
 ```bash
 python joquenpo.py
+```
+
+Escolha `1` pedra, `2` papel, `3` tesoura, `4` para ver o placar e `0` para sair.
+
+## Testes
+
+```bash
+python -m unittest
 ```

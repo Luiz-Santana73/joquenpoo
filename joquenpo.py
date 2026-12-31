@@ -1,14 +1,11 @@
-import pygame
 import random
+import time
 
 largura = 43
 velocidade = 150
 jogada = ["pedra", "papel", "tesoura"]
-you_ponto = 0
-pc_ponto = 0
-empates = 0
 
-perder = ['\033[35mVocê é FRACO assim mesmo ou tá de bricadeira?',
+perder = ['\033[35mVocê é FRACO assim mesmo ou tá de brincadeira?',
           'Por favor chame alguém que SAIBA JOGAR.',
           'Só não vai CHORAR ai.',
           'Voce é mesmo um PERDEDOR.',
@@ -19,9 +16,24 @@ ganhar = ['Você ganhou dessa vez, parabéns.',
           'Ganhou, boa, se acostuma não.',
           'Mais um de vitória, mandou bem.',
           'Esta rodada foi sua, bem merecido.',
-          'Ok, você ganhou essa partida.'
-          'Essa batalha você levou a vitória, parabens.'
+          'Ok, você ganhou essa partida.',
+          'Essa batalha você levou a vitória, parabéns.',
           'Essa admito, vacilei, a vitória é sua.\033[m']
+
+
+def mostrar_arte(linhas):
+    """Desenha a arte linha a linha, com a pausa que dá o efeito de animação."""
+    for linha_arte in linhas:
+        print(linha_arte)
+        time.sleep(velocidade / 1000)
+
+
+def decidir_vencedor(escolha, escolha_pc):
+    """Retorna 'you', 'pc' ou 'empate' para jogadas 1=pedra, 2=papel, 3=tesoura."""
+    if escolha == escolha_pc:
+        return 'empate'
+    vence_de = {1: 3, 2: 1, 3: 2}  # pedra vence tesoura, papel vence pedra, tesoura vence papel
+    return 'you' if vence_de[escolha] == escolha_pc else 'pc'
 
 
 def you():
@@ -38,13 +50,11 @@ def you():
          '|......@@@@@......@@@@@@@...@@@@@@@@......|',
          '|.........................................|']
     print('*'*largura)
-    for c in range(0, len(x)):
-        print(x[c])
-        pygame.time.wait(velocidade)
+    mostrar_arte(x)
     print('*'*largura)
     linha()
     print()
-    print(random.choices(ganhar))
+    print(random.choice(ganhar))
     print()
     linha()
 
@@ -64,13 +74,11 @@ def pc():
          '|.........................................|']
 
     print('*'*largura)
-    for c in range(0, len(x)):
-        print(x[c])
-        pygame.time.wait(velocidade)
+    mostrar_arte(x)
     print('*'*largura)
     linha()
     print()
-    print(random.choices(perder))
+    print(random.choice(perder))
     print()
     linha()
 
@@ -90,9 +98,7 @@ def empate():
          '|.........................................|']
 
     print('*'*largura)
-    for c in range(0, len(x)):
-        print(x[c])
-        pygame.time.wait(velocidade)
+    mostrar_arte(x)
     print('*'*largura)
     linha()
 
@@ -117,9 +123,7 @@ def pedra(x):
                    '|................@...................@....|',
                    '|................@@@@@@@@@@@@@@@@@@@@.....|',
                    '|.........................................|']
-        for c in range(0, len(mostrar)):
-            print(mostrar[c])
-            pygame.time.wait(velocidade)
+        mostrar_arte(mostrar)
 
     if x == 'pc':
         mostrar = ['|.........................................|',
@@ -135,9 +139,7 @@ def pedra(x):
                    '|....@...................@................|',
                    '|.....@@@@@@@@@@@@@@@@@@@@................|',
                    '|.........................................|']
-        for c in range(0, len(mostrar)):
-            print(mostrar[c])
-            pygame.time.wait(velocidade)
+        mostrar_arte(mostrar)
 
 
 def papel(x):
@@ -158,9 +160,7 @@ def papel(x):
                    '|........@...........................@....|',
                    '|........@@@@@@@@@@@@@@@@@@@@@@@@@@@@.....|',
                    '|.........................................|']
-        for c in range(0, len(mostrar)):
-            print(mostrar[c])
-            pygame.time.wait(velocidade)
+        mostrar_arte(mostrar)
 
     if x == 'pc':
         mostrar = ['|.........................................|',
@@ -179,9 +179,7 @@ def papel(x):
                    '|....@...........................@........|',
                    '|.....@@@@@@@@@@@@@@@@@@@@@@@@@@@@........|',
                    '|.........................................|']
-        for c in range(0, len(mostrar)):
-            print(mostrar[c])
-            pygame.time.wait(velocidade)
+        mostrar_arte(mostrar)
 
 
 def tesoura(x):
@@ -198,9 +196,7 @@ def tesoura(x):
                    '|...............@.....@..............@....|',
                    '|................@@@@@@@@@@@@@@@@@@@@.....|',
                    '|.........................................|']
-        for c in range(0, len(mostrar)):
-            print(mostrar[c])
-            pygame.time.wait(velocidade)
+        mostrar_arte(mostrar)
 
     if x == 'pc':
         mostrar = ['|.........................................|',
@@ -215,12 +211,10 @@ def tesoura(x):
                    '|....@..............@.....@...............|',
                    '|.....@@@@@@@@@@@@@@@@@@@@................|',
                    '|.........................................|']
-        for c in range(0, len(mostrar)):
-            print(mostrar[c])
-            pygame.time.wait(velocidade)
+        mostrar_arte(mostrar)
 
 
-def resultado():
+def resultado(you_ponto, pc_ponto, empates):
     linha()
     print(f'''Resultado:
     Vitórias = {you_ponto}
@@ -229,79 +223,70 @@ def resultado():
     linha()
 
 
-print('~' * largura)
-print(f"{'| VAMOS JOGAR JOKENPÔ |':-^{largura}}")
-print('~' * largura)
 
-while True:
-    try:
-        escolha = int(input('''Escolha uma das opções para jogar:  
-            1 - Pedra 💎
-            2 - Papel 📄
-            3 - Tesoura ✂️
-            4 - Ver resultados
-            0 - Vai correr?
-Qual é a sua escolha: '''))
-    except ValueError:
-        linha()
-        print('Opção inválida, tente novamente.')
-        linha()
-        continue
+def main():
+    you_ponto = pc_ponto = empates = 0
+    print('~' * largura)
+    print(f"{'| VAMOS JOGAR JOKENPÔ |':-^{largura}}")
+    print('~' * largura)
 
-    if escolha == 1:
-        pedra('you')
-    elif escolha == 2:
-        papel('you')
-    elif escolha == 3:
-        tesoura('you')
-    elif escolha == 0:
-        break
-    elif escolha == 4:
-        resultado()
-        continue
-    else:
-        linha()
-        print('Opção inválida, tente novamente.')
-        linha()
-        continue
+    while True:
+        try:
+            escolha = int(input('''Escolha uma das opções para jogar:  
+                1 - Pedra 💎
+                2 - Papel 📄
+                3 - Tesoura ✂️
+                4 - Ver resultados
+                0 - Vai correr?
+    Qual é a sua escolha: '''))
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        except ValueError:
+            linha()
+            print('Opção inválida, tente novamente.')
+            linha()
+            continue
 
-    escolhapc = random.randint(1, 3)
-    if escolhapc == 1:
-        pedra('pc')
-    elif escolhapc == 2:
-        papel('pc')
-    elif escolhapc == 3:
-        tesoura('pc')
+        if escolha == 1:
+            pedra('you')
+        elif escolha == 2:
+            papel('you')
+        elif escolha == 3:
+            tesoura('you')
+        elif escolha == 0:
+            break
+        elif escolha == 4:
+            resultado(you_ponto, pc_ponto, empates)
+            continue
+        else:
+            linha()
+            print('Opção inválida, tente novamente.')
+            linha()
+            continue
 
-    if escolha == 1 and escolhapc == 1:
-        empate()
-        empates += 1
-    elif escolha == 1 and escolhapc == 2:
-        pc()
-        pc_ponto += 1
-    elif escolha == 1 and escolhapc == 3:
-        you()
-        you_ponto += 1
-    elif escolha == 2 and escolhapc == 1:
-        you()
-        you_ponto += 1
-    elif escolha == 2 and escolhapc == 2:
-        empate()
-        linha()
-        empates += 1
-    elif escolha == 2 and escolhapc == 3:
-        pc()
-        pc_ponto += 1
-    elif escolha == 3 and escolhapc == 1:
-        pc()
-        pc_ponto += 1
-    elif escolha == 3 and escolhapc == 2:
-        you()
-        you_ponto += 1
-    elif escolha == 3 and escolhapc == 3:
-        empate()
-        linha()
-        empates += 1
+        escolhapc = random.randint(1, 3)
+        if escolhapc == 1:
+            pedra('pc')
+        elif escolhapc == 2:
+            papel('pc')
+        elif escolhapc == 3:
+            tesoura('pc')
 
-resultado()
-print(f"{'| JOGO FINALIZADO |':*^{largura}}")
+        vencedor = decidir_vencedor(escolha, escolhapc)
+        if vencedor == 'empate':
+            empate()
+            empates += 1
+        elif vencedor == 'you':
+            you()
+            you_ponto += 1
+        else:
+            pc()
+            pc_ponto += 1
+
+    resultado(you_ponto, pc_ponto, empates)
+    print(f"{'| JOGO FINALIZADO |':*^{largura}}")
+
+
+if __name__ == '__main__':
+    main()
