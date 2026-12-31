@@ -19,3 +19,11 @@ Escolha `1` pedra, `2` papel, `3` tesoura, `4` para ver o placar e `0` para sair
 ```bash
 python -m unittest
 ```
+
+## Atalho com ícone próprio
+
+```bash
+python instalar_atalho.py
+```
+
+Cria o atalho no menu de aplicativos com o ícone do projeto (`icone.svg`), em vez do ícone genérico do sistema.

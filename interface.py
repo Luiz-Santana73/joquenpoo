@@ -10,6 +10,7 @@ import random
 import tkinter as tk
 from tkinter import ttk
 
+from icone import aplicar_icone
 from joquenpo import decidir_vencedor, ganhar, perder
 
 JOGADAS = {1: ("Pedra", "💎"), 2: ("Papel", "📄"), 3: ("Tesoura", "✂️")}
@@ -35,6 +36,7 @@ class JanelaJoquenpo(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Joquenpô")
+        aplicar_icone(self)
         self.geometry("520x420")
         self.minsize(440, 360)
         self.placar = {"you": 0, "pc": 0, "empate": 0}
