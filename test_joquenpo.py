@@ -1,5 +1,6 @@
 import unittest
 
+from interface import jogar
 from joquenpo import decidir_vencedor, ganhar, perder
 
 
@@ -27,3 +28,11 @@ class TestDecidirVencedor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestJogar(unittest.TestCase):
+    def test_rodada_da_janela(self):
+        resultado = jogar(1, escolha_pc=3)  # pedra vence tesoura
+        self.assertEqual(resultado["vencedor"], "you")
+        self.assertIn(resultado["frase"], [f.replace("\033[m", "") for f in ganhar])
+        self.assertNotIn("\033", jogar(1, escolha_pc=2)["frase"])

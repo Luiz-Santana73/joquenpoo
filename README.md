@@ -8,7 +8,8 @@ Roda no terminal, com arte em texto e provocações do computador quando ele gan
 Sem dependências externas, só Python 3:
 
 ```bash
-python joquenpo.py
+python interface.py   # janela
+python joquenpo.py    # terminal, com arte em texto
 ```
 
 Escolha `1` pedra, `2` papel, `3` tesoura, `4` para ver o placar e `0` para sair.
